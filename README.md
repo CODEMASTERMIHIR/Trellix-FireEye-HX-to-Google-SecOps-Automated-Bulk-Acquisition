@@ -46,8 +46,8 @@ Only these event types are included in the Event Buffer Audit configuration.
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/CODEMASTERMIHIR/Trellix-FireEye-HX-to-Google-SecOps-Automated-Bulk-Acquisition.git
+cd Trellix-FireEye-HX-to-Google-SecOps-Automated-Bulk-Acquisition
 ```
 
 Install dependencies:
