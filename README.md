@@ -178,7 +178,3 @@ This project is intended for authorized security operations, endpoint monitoring
 Use it only with HX appliances and host sets for which you have explicit authorization.
 
 This is an independently maintained project and is not officially affiliated with Trellix, FireEye, or Google.
-
-## License
-
-Add an open-source license appropriate for your intended use before publishing.
