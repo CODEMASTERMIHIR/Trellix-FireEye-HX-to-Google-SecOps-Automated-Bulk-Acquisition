@@ -1,196 +1,184 @@
-Trellix / FireEye HX to Google SecOps – Automated Bulk Acquisition
+# Trellix / FireEye HX Bulk Acquisition for Google SecOps
 
-A Python automation script for initiating bulk acquisitions from Trellix / FireEye HX and supporting Google SecOps ingestion.
+Automated Python-based bulk acquisition from Trellix / FireEye HX to support Google SecOps endpoint telemetry collection.
 
-The script automates the HX REST API workflow, validates the target host set, submits bulk acquisitions, and uses the required acquisition comment:
+This project automates the HX REST API workflow for submitting bulk acquisitions, with a focus on collecting the required Event Buffer Audit data while avoiding unnecessary forensic acquisition commands.
 
-Created by Google SecOps
+## Features
 
-The acquisition configuration is designed to collect only the seven specified Event Buffer Audit event types through stateagentinspector.
+- Automated bulk acquisition through the HX REST API.
+- Supports configured HX host sets across Windows and Linux environments, where supported by the acquisition configuration.
+- Collects only the seven required Event Buffer Audit event types.
+- Includes the acquisition comment required by the Google SecOps integration.
+- Validates the target host set before acquisition.
+- Supports dry-run execution.
+- Uses environment variables for API credentials.
+- Minimizes unnecessary authentication requests.
+- Includes acquisition submission verification.
+- Attempts API token cleanup after execution.
 
-Features
+## Event Types
 
-Automates bulk acquisition using the HX REST API.
+The acquisition configuration uses the `stateagentinspector` command to collect the following seven event types:
 
-Supports targeting configured HX host sets across Windows and Linux environments, subject to the acquisition configuration and HX support.
+| Event Type |
+|---|
+| `ipv4NetworkEvent` |
+| `processEvent` |
+| `fileWriteEvent` |
+| `dnsLookupEvent` |
+| `imageLoadEvent` |
+| `regKeyEvent` |
+| `urlMonitorEvent` |
 
-Collects only the seven specified Event Buffer Audit event types.
+Only these event types are included in the Event Buffer Audit configuration.
 
-Uses the required Google SecOps acquisition comment.
+## Requirements
 
-Validates the target host set before submission.
+- Python 3.8+
+- Trellix / FireEye HX appliance
+- HX API account with appropriate permissions
+- Network connectivity to the HX appliance
+- Python `requests` library
 
-Includes a dry-run mode.
-
-Uses environment variables for credentials.
-
-Uses a single authentication flow per execution.
-
-Prevents overlapping local executions.
-
-Attempts API token cleanup after execution.
-
-Event Types Collected
-
-The acquisition configuration includes only the following seven event types:
-
-Event type
-
-ipv4NetworkEvent
-
-processEvent
-
-fileWriteEvent
-
-dnsLookupEvent
-
-fileWriteEvent
-
-imageLoadEvent
-
-regKeyEvent
-
-urlMonitorEvent
-
-These are collected through the stateagentinspector command. The configuration intentionally excludes unrelated forensic acquisition commands and additional event types.
-
-Requirements
-
-Python 3.8 or later
-
-Trellix / FireEye HX appliance access
-
-HX API account with the required permissions
-
-Network connectivity to the HX API
-
-Python requests library
-
-Installation
+## Installation
 
 Clone the repository:
 
+```bash
 git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 cd YOUR_REPOSITORY
+```
 
 Install dependencies:
 
-python -m pip install requests
+```bash
+pip install requests
+```
 
-Configuration
+## Configuration
 
-1. HX appliance URL
+### 1. Configure HX appliance URL
 
-Configure the HX appliance URL in the script:
+Update the HX appliance URL in the script:
 
+```python
 HX_BASE_URL = "https://YOUR-HX-APPLIANCE"
+```
 
-2. API credentials
+### 2. Configure API credentials
 
-Set credentials through environment variables.
+Credentials are supplied through environment variables.
 
-Windows PowerShell:
+**Windows PowerShell:**
 
+```powershell
 $env:HX_USERNAME = "YOUR_HX_API_USERNAME"
 $env:HX_PASSWORD = "YOUR_HX_API_PASSWORD"
+```
 
-Linux:
+**Linux:**
 
+```bash
 export HX_USERNAME="YOUR_HX_API_USERNAME"
 export HX_PASSWORD="YOUR_HX_API_PASSWORD"
+```
 
-3. Target host set
+### 3. Configure the target host set
 
-Configure the host-set ID and name according to the scope of the acquisition:
+Specify the host-set ID and name in the script:
 
+```python
 HOSTSET_ID = YOUR_HOSTSET_ID
 HOSTSET_NAME = "YOUR_HOSTSET_NAME"
+```
 
-Select the appropriate host set for your environment. The script should be configured with the intended host-set scope before execution.
+Choose the appropriate host set according to your acquisition scope. The script targets the configured host set; configure and execute it separately for other host sets if required.
 
-4. Acquisition comment
+### 4. Acquisition comment
 
-The script uses:
+The script uses the following comment:
 
+```python
 COMMENT = "Created by Google SecOps"
+```
 
-Keep this exact comment if it is required by your Google SecOps integration.
+This comment allows the acquisition to be identified by the Google SecOps integration.
 
-5. Dry-run mode
+### 5. Dry-run mode
 
-The script defaults to:
+By default, the script uses:
 
+```python
 DRY_RUN = True
+```
 
-This allows authentication and host-set validation without submitting an acquisition.
+Dry-run mode performs authentication and host-set validation without submitting the acquisition.
 
-After reviewing the configuration, change it to:
+After validating the configuration, change it to:
 
+```python
 DRY_RUN = False
+```
 
-to enable submission.
+to enable acquisition submission.
 
-Execution
+## Execution
 
 Run the script:
 
+```bash
 python hx_bulk_acquisition.py
+```
 
 The script performs the following operations:
 
-Reads the HX API credentials.
+1. Reads HX API credentials from environment variables.
+2. Authenticates with the HX appliance.
+3. Validates the configured host set.
+4. Prepares the Event Buffer Audit acquisition configuration.
+5. Submits the bulk acquisition when dry-run is disabled.
+6. Verifies the acquisition submission.
+7. Attempts token cleanup and closes the HTTP session.
 
-Authenticates with the HX appliance.
+## HX API Login Limit
 
-Validates the configured host set.
-
-Prepares the acquisition configuration.
-
-Submits the bulk acquisition when dry-run is disabled.
-
-Verifies the acquisition comment.
-
-Attempts token cleanup and closes the HTTP session.
-
-HX API Login Limit Considerations
-
-HX may reject authentication when its web-login limit is reached.
+HX may reject API authentication when its web-login limit is reached.
 
 Example:
 
+```text
 HTTP 401
 Too many web logins, 200 allowed
+```
 
-The script avoids unnecessary repeated authentication attempts and does not automatically retry this error.
+The script avoids automatic authentication retries to prevent unnecessary login requests.
 
 Recommended precautions:
 
-Avoid running multiple copies simultaneously.
+- Avoid running multiple instances simultaneously.
+- Check other integrations and automation jobs using HX API accounts.
+- Review HX authentication and session logs.
+- Investigate the login limit before restarting failed acquisition jobs.
 
-Review other integrations and automation jobs using HX API accounts.
+The single-authentication approach reduces unnecessary login requests but does not guarantee that the appliance will never reach its login limit.
 
-Monitor HX authentication and session logs.
+## Security Considerations
 
-Investigate session limits before restarting failed jobs.
+- Never hardcode API credentials in the source code.
+- Do not commit passwords, API tokens, or sensitive appliance information to GitHub.
+- Use trusted TLS certificates in production.
+- Test acquisitions with a limited host set before expanding the scope.
+- Verify the selected host set and event configuration before production execution.
 
-The single-authentication approach reduces unnecessary login requests but cannot guarantee that the appliance will never reach its session limit.
+## Disclaimer
 
-Security Considerations
+This project is intended for authorized security operations, endpoint monitoring, and Google SecOps integration.
 
-Never hardcode credentials in the source code.
+Use it only with HX appliances and host sets for which you have explicit authorization.
 
-Do not commit passwords, tokens, or sensitive HX appliance details to GitHub.
+This is an independently maintained project and is not officially affiliated with Trellix, FireEye, or Google.
 
-Use a trusted TLS certificate in production.
+## License
 
-Test with a limited host set before expanding the acquisition scope.
-
-Confirm that the selected host set and acquisition configuration are appropriate for your environment.
-
-Disclaimer
-
-This project is intended for authorized security operations, endpoint monitoring, and integration with Google SecOps.
-
-Use it only against HX appliances and host sets for which you have explicit authorization.
-
-This is an independently maintained automation project and is not an official Trellix, FireEye, or Google product.
+Add an open-source license appropriate for your intended use before publishing.
