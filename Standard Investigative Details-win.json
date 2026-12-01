@@ -1,0 +1,369 @@
+{
+    "commands": [
+        {
+            "name": "sysinfo"
+        },
+        {
+            "name": "disks",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "volumes",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "useraccounts",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "prefetch",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "files-raw",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                },
+                {
+                    "name": "Active Files",
+                    "value": true
+                },
+                {
+                    "name": "Deleted Files",
+                    "value": true
+                },
+                {
+                    "name": "Parse NTFS INDX Buffers",
+                    "value": true
+                },
+                {
+                    "name": "Path",
+                    "value": "%systemdrive%"
+                },
+                {
+                    "name": "Depth",
+                    "value": -1
+                },
+                {
+                    "name": "MD5",
+                    "value": true
+                },
+                {
+                    "name": "SHA1",
+                    "value": false
+                },
+                {
+                    "name": "SHA256",
+                    "value": false
+                },
+                {
+                    "name": "Analyze Entropy",
+                    "value": false
+                },
+                {
+                    "name": "Enumerate Imports",
+                    "value": false
+                },
+                {
+                    "name": "Enumerate Exports",
+                    "value": false
+                },
+                {
+                    "name": "Analyze File Anomalies",
+                    "value": false
+                },
+                {
+                    "name": "Verify Digital Signatures",
+                    "value": false
+                },
+                {
+                    "name": "Strings",
+                    "value": false
+                },
+                {
+                    "name": "AND Operator",
+                    "value": false
+                },
+                {
+                    "name": "Include Files",
+                    "value": true
+                },
+                {
+                    "name": "Include Directories",
+                    "value": true
+                },
+                {
+                    "name": "Get Resources",
+                    "value": false
+                },
+                {
+                    "name": "Get Resource Data",
+                    "value": false
+                },
+                {
+                    "name": "Get Version Info",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "name": "persistence",
+            "parameters": [
+                {
+                    "name": "MD5",
+                    "value": true
+                },
+                {
+                    "name": "SHA1",
+                    "value": false
+                },
+                {
+                    "name": "SHA256",
+                    "value": false
+                },
+                {
+                    "name": "Preserve Times",
+                    "value": false
+                },
+                {
+                    "name": "Enumerate Imports",
+                    "value": false
+                },
+                {
+                    "name": "Enumerate Exports",
+                    "value": false
+                },
+                {
+                    "name": "Verify Digital Signatures",
+                    "value": true
+                },
+                {
+                    "name": "Analyze Entropy",
+                    "value": false
+                },
+                {
+                    "name": "Analyze File Anomalies",
+                    "value": false
+                },
+                {
+                    "name": "Get Resources",
+                    "value": false
+                },
+                {
+                    "name": "Get Version Info",
+                    "value": false
+                },
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "registry-raw",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                },
+                {
+                    "name": "Type",
+                    "value": "All"
+                }
+            ]
+        },
+        {
+            "name": "tasks",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                },
+                {
+                    "name": "MD5",
+                    "value": true
+                },
+                {
+                    "name": "SHA1",
+                    "value": false
+                },
+                {
+                    "name": "SHA256",
+                    "value": false
+                },
+                {
+                    "name": "Verify Digital Signatures",
+                    "value": true
+                },
+                {
+                    "name": "Preserve Times",
+                    "value": false
+                },
+                {
+                    "name": "raw mode",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "name": "eventlogs",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "processes-memory",
+            "parameters": [
+                {
+                    "name": "Preserve Times",
+                    "value": false
+                },
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                },
+                {
+                    "name": "MD5",
+                    "value": true
+                },
+                {
+                    "name": "SHA1",
+                    "value": false
+                },
+                {
+                    "name": "SHA256",
+                    "value": false
+                },
+                {
+                    "name": "MemD5",
+                    "value": false
+                },
+                {
+                    "name": "enumerate imports",
+                    "value": true
+                },
+                {
+                    "name": "enumerate exports",
+                    "value": true
+                },
+                {
+                    "name": "Verify Digital Signatures",
+                    "value": true
+                },
+                {
+                    "name": "sections",
+                    "value": true
+                },
+                {
+                    "name": "ports",
+                    "value": true
+                },
+                {
+                    "name": "handles",
+                    "value": true
+                },
+                {
+                    "name": "detect injected dlls",
+                    "value": true
+                },
+                {
+                    "name": "raw mode",
+                    "value": false
+                },
+                {
+                    "name": "strings",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "name": "urlhistory",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "ports",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                },
+                {
+                    "name": "IncludeIPv6",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "name": "services",
+            "parameters": [
+                {
+                    "name": "Prevent Hibernation",
+                    "value": true
+                },
+                {
+                    "name": "MD5",
+                    "value": true
+                },
+                {
+                    "name": "SHA1",
+                    "value": false
+                },
+                {
+                    "name": "SHA256",
+                    "value": false
+                },
+                {
+                    "name": "Verify Digital Signatures",
+                    "value": true
+                },
+                {
+                    "name": "Preserve Times",
+                    "value": false
+                },
+                {
+                    "name": "raw mode",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "name": "stateagentinspector",
+            "parameters": [
+                {
+                    "name": "eventTypes",
+                    "value": []
+                }
+            ]
+        }
+    ]
+}
